@@ -37,6 +37,10 @@ Handlers can be dispatched via the included `DispatchMiddleware`, which uses a `
 appropriate handler:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 use WickedByte\ApiHandler\DispatchMiddleware;
 
 // HandlerFactory decides which handler (if any) should process a request
@@ -53,6 +57,11 @@ $response = $middleware->process($request, $fallbackHandler);
 A typical read endpoint that resolves an entity and transforms it to JSON:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+use Psr\Http\Message\ServerRequestInterface;
 use WickedByte\ApiHandler\ReadHandler;
 use WickedByte\ApiHandler\Resolver;
 use WickedByte\ApiHandler\Transformer;
