@@ -85,10 +85,10 @@ phpstan.neon:
 phpunit.xml:
 	@$(call copy-safe,phpunit.dist.xml,phpunit.xml)
 
-$(BUILD_DIRS): | phpstan.neon phpunit.xml
+$(BUILD_DIRS): | .env phpstan.neon phpunit.xml
 	mkdir -p "$@"
 
-vendor: build/composer build/docker/docker-compose.json composer.json | .env
+vendor: build/composer build/docker/docker-compose.json composer.json composer.lock | .env
 	mkdir -p "$@"
 	@$(call check-token,GITHUB_TOKEN)
 	$(docker-php) composer install
