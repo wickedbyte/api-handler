@@ -2,11 +2,8 @@
 
 declare(strict_types=1);
 
-namespace PhoneBurner\Tests\ApiHandler;
+namespace WickedByte\Tests\ApiHandler;
 
-use PhoneBurner\ApiHandler\SimpleResponseFactory;
-use PhoneBurner\ApiHandler\TransformableResource;
-use PhoneBurner\ApiHandler\Transformer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -18,6 +15,9 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\StreamInterface;
+use WickedByte\ApiHandler\SimpleResponseFactory;
+use WickedByte\ApiHandler\TransformableResource;
+use WickedByte\ApiHandler\Transformer;
 
 final class SimpleResponseFactoryTest extends TestCase
 {

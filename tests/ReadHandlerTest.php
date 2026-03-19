@@ -2,13 +2,8 @@
 
 declare(strict_types=1);
 
-namespace PhoneBurner\Tests\ApiHandler;
+namespace WickedByte\Tests\ApiHandler;
 
-use PhoneBurner\ApiHandler\ReadHandler;
-use PhoneBurner\ApiHandler\Resolver;
-use PhoneBurner\ApiHandler\ResponseFactory;
-use PhoneBurner\ApiHandler\TransformableResource;
-use PhoneBurner\ApiHandler\Transformer;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -16,6 +11,11 @@ use Prophecy\Prophecy\ObjectProphecy;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use stdClass;
+use WickedByte\ApiHandler\ReadHandler;
+use WickedByte\ApiHandler\Resolver;
+use WickedByte\ApiHandler\ResponseFactory;
+use WickedByte\ApiHandler\TransformableResource;
+use WickedByte\ApiHandler\Transformer;
 
 final class ReadHandlerTest extends TestCase
 {

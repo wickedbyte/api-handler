@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace PhoneBurner\Tests\ApiHandler;
+namespace WickedByte\Tests\ApiHandler;
 
-use PhoneBurner\ApiHandler\TransformableResource;
-use PhoneBurner\ApiHandler\Transformer;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Psr\Http\Message\ServerRequestInterface;
+use WickedByte\ApiHandler\TransformableResource;
+use WickedByte\ApiHandler\Transformer;
 
 final class TransformableResourceTest extends TestCase
 {

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace PhoneBurner\Tests\ApiHandler;
+namespace WickedByte\Tests\ApiHandler;
 
-use PhoneBurner\ApiHandler\ResponseFactory;
-use PhoneBurner\ApiHandler\TransformableResource;
-use PhoneBurner\ApiHandler\TransformableResponseFactory;
-use PhoneBurner\ApiHandler\Transformer;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use WickedByte\ApiHandler\ResponseFactory;
+use WickedByte\ApiHandler\TransformableResource;
+use WickedByte\ApiHandler\TransformableResponseFactory;
+use WickedByte\ApiHandler\Transformer;
 
 final class TransformableResponseFactoryTest extends TestCase
 {

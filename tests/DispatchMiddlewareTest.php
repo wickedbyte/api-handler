@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-namespace PhoneBurner\Tests\ApiHandler;
+namespace WickedByte\Tests\ApiHandler;
 
-use PhoneBurner\ApiHandler\DispatchMiddleware as SUT;
-use PhoneBurner\ApiHandler\HandlerFactory;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -13,6 +11,8 @@ use Prophecy\Prophecy\ObjectProphecy;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use WickedByte\ApiHandler\DispatchMiddleware as SUT;
+use WickedByte\ApiHandler\HandlerFactory;
 
 final class DispatchMiddlewareTest extends TestCase
 {

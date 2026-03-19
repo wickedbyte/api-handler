@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PhoneBurner\ApiHandler;
+namespace WickedByte\ApiHandler;
 
 use Psr\Http\Message\ServerRequestInterface;
 

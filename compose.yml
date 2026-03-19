@@ -10,6 +10,7 @@ services:
     platform: linux/amd64
     volumes:
       - ${SOURCE_DIR:-./}:/app
+      - ${HTTP_TORTILLA_DIR:-../http-tortilla}:/http-tortilla
     env_file:
       - .env
     environment:

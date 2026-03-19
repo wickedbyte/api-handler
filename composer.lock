@@ -4,71 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f3dd9117d1f163f1627eb6e2937fcc7a",
+    "content-hash": "bc0b5c728dc74d5ed899945d3e5c82e6",
     "packages": [
-        {
-            "name": "phoneburner/http-tortilla",
-            "version": "v2.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/phoneburner/http-tortilla.git",
-                "reference": "8546af43156c2e73d520d86e8d44fdd6d078daaa"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phoneburner/http-tortilla/zipball/8546af43156c2e73d520d86e8d44fdd6d078daaa",
-                "reference": "8546af43156c2e73d520d86e8d44fdd6d078daaa",
-                "shasum": ""
-            },
-            "require": {
-                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
-                "psr/http-message": "^1.1 || ^2.0"
-            },
-            "require-dev": {
-                "phoneburner/coding-standard": "^1.0",
-                "php-parallel-lint/php-parallel-lint": "^1.4",
-                "phpspec/prophecy-phpunit": "^2.4",
-                "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^12.2",
-                "rector/rector": "^2.1"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "PhoneBurner\\Http\\Message\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Tim Lytle",
-                    "email": "tim@phoneburner.com"
-                },
-                {
-                    "name": "Andy Snell",
-                    "email": "andy@phoneburner.com"
-                }
-            ],
-            "description": "Set of traits that make wrapping PSR-7 objects easier.",
-            "keywords": [
-                "http",
-                "http-message",
-                "psr",
-                "psr-7",
-                "request",
-                "response"
-            ],
-            "support": {
-                "issues": "https://github.com/phoneburner/http-tortilla/issues",
-                "source": "https://github.com/phoneburner/http-tortilla/tree/v2.0.1"
-            },
-            "time": "2025-11-14T00:10:37+00:00"
-        },
         {
             "name": "psr/http-factory",
             "version": "1.1.0",
@@ -289,6 +226,99 @@
                 "source": "https://github.com/php-fig/http-server-middleware/tree/1.0.2"
             },
             "time": "2023-04-11T06:14:47+00:00"
+        },
+        {
+            "name": "wickedbyte/http-tortilla",
+            "version": "dev-develop",
+            "dist": {
+                "type": "path",
+                "url": "/http-tortilla",
+                "reference": "45f68bad7bbd91d6e1ef82cb4d004ad66562bf29"
+            },
+            "require": {
+                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+                "psr/http-message": "^1.1 || ^2.0"
+            },
+            "require-dev": {
+                "phoneburner/coding-standard": "^1.0",
+                "php-parallel-lint/php-parallel-lint": "^1.4",
+                "phpspec/prophecy-phpunit": "^2.4",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^12.2",
+                "rector/rector": "^2.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "WickedByte\\Http\\Message\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WickedByte\\Tests\\Http\\Message\\": "tests/"
+                }
+            },
+            "scripts": {
+                "lint": [
+                    "@putenv XDEBUG_MODE=off",
+                    "@php vendor/bin/parallel-lint -j $(nproc) --show-deprecated --exclude vendor --exclude build ."
+                ],
+                "phpcbf": [
+                    "@putenv XDEBUG_MODE=off",
+                    "@php vendor/bin/phpcbf --parallel=$(nproc) --report=full"
+                ],
+                "phpcs": [
+                    "@putenv XDEBUG_MODE=off",
+                    "@php vendor/bin/phpcs --parallel=$(nproc) --report=full"
+                ],
+                "phpstan": [
+                    "@putenv XDEBUG_MODE=off",
+                    "@php vendor/bin/phpstan analyze --memory-limit=-1 --verbose"
+                ],
+                "phpunit": [
+                    "@putenv XDEBUG_MODE=off",
+                    "@php vendor/bin/phpunit"
+                ],
+                "phpunit-coverage": [
+                    "@putenv XDEBUG_MODE=coverage",
+                    "@php vendor/bin/phpunit --coverage-html=build/phpunit"
+                ],
+                "rector": [
+                    "@putenv XDEBUG_MODE=off",
+                    "@php vendor/bin/rector process"
+                ],
+                "rector-dry-run": [
+                    "@putenv XDEBUG_MODE=off",
+                    "@php vendor/bin/rector process --dry-run"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Tim Lytle",
+                    "email": "tim@phoneburner.com"
+                },
+                {
+                    "name": "Andy Snell",
+                    "email": "andy@phoneburner.com"
+                }
+            ],
+            "description": "Set of traits that make wrapping PSR-7 objects easier.",
+            "keywords": [
+                "http",
+                "http-message",
+                "psr",
+                "psr-7",
+                "request",
+                "response"
+            ],
+            "transport-options": {
+                "relative": false
+            }
         }
     ],
     "packages-dev": [
@@ -3171,9 +3201,18 @@
             "time": "2025-10-29T15:56:20+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "wickedbyte/http-tortilla",
+            "version": "dev-develop",
+            "alias": "3.0.0",
+            "alias_normalized": "3.0.0.0"
+        }
+    ],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "wickedbyte/http-tortilla": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

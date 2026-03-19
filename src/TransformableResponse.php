@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace PhoneBurner\ApiHandler;
+namespace WickedByte\ApiHandler;
 
-use PhoneBurner\Http\Message\ResponseWrapper;
 use Psr\Http\Message\ResponseInterface;
+use WickedByte\Http\Message\ResponseWrapper;
 
 class TransformableResponse implements ResponseInterface
 {

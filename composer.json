@@ -1,5 +1,5 @@
 {
-  "name": "phoneburner/api-handler",
+  "name": "wickedbyte/api-handler",
   "description": "Simple set of handlers to add an API to any project.",
   "type": "library",
   "license": "MIT",
@@ -51,9 +51,15 @@
       "email": "tim@phoneburner.com"
     }
   ],
+  "repositories": [
+    {
+      "type": "path",
+      "url": "/http-tortilla"
+    }
+  ],
   "require": {
     "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
-    "phoneburner/http-tortilla": "^2.0.0",
+    "wickedbyte/http-tortilla": "dev-develop as 3.0.0",
     "psr/http-factory": "^1.0",
     "psr/http-message": "^2.0",
     "psr/http-server-middleware": "^1.0"
@@ -71,12 +77,12 @@
   },
   "autoload": {
     "psr-4": {
-      "PhoneBurner\\ApiHandler\\": "src/"
+      "WickedByte\\ApiHandler\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "PhoneBurner\\Tests\\ApiHandler\\": "tests/"
+      "WickedByte\\Tests\\ApiHandler\\": "tests/"
     }
   },
   "scripts": {
