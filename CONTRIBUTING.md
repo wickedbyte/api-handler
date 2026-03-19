@@ -116,11 +116,7 @@ make phpunit
 ```
 
 [github]: https://github.com/wickedbyte/api-handler
-
 [issues]: https://github.com/wickedbyte/api-handler/issues
-
 [pull requests]: https://github.com/wickedbyte/api-handler/pulls
-
 [per-cs]: https://www.php-fig.org/per/coding-style/
-
 [gh-flow]: https://guides.github.com/introduction/flow/
