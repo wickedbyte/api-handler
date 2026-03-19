@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 3.0.0 - 2026-03-19 (Project Forked)
 
-Forked from [PhoneBurner/api-handler](https://github.com/PhoneBurner/api-handler).
+Forked from [phoneburner/api-handler](https://github.com/phoneburner/api-handler).
 
 > This project is an independently maintained fork of [phoneburner/api-handler](https://github.com/phoneburner/api-handler), originally
 > released under the MIT license, by the original project authors. This fork is neither affiliated with nor endorsed by
@@ -61,7 +61,7 @@ this project.
 
 - This changelog.
 
-[1.0.0]: https://github.com/phoneburner/api-handler/releases/tag/v1.0.1
+[1.0.1]: https://github.com/phoneburner/api-handler/releases/tag/v1.0.1
 
 ## [1.0.0] - 2025-07-30
 
