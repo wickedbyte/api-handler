@@ -34,7 +34,7 @@
     "psr/http-factory": "^1.0",
     "psr/http-message": "^2.0",
     "psr/http-server-middleware": "^1.0",
-    "wickedbyte/http-tortilla": "dev-develop as 3.0.0"
+    "wickedbyte/http-tortilla": "dev-main as 3.0.0"
   },
   "require-dev": {
     "jangregor/phpstan-prophecy": "^2.2.0",
