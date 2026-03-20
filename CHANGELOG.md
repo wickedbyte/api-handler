@@ -35,6 +35,14 @@ this project.
 - Fixed Dockerfile nested heredoc to use distinct delimiters
 - Added `sharing=locked` to Dockerfile apt-get cache mount
 - Installed PHP `zip` extension in Dockerfile
+- Changed `XDEBUG_MODE` default from `debug` to `off` in `.env.dist`
+- Improved CI workflow security (use env vars in sed, add Docker Buildx)
+- Removed redundant PHPStan ignore rule (message regex overlapping with identifier)
+
+### Fixed
+
+- Fixed `DefaultHandler::$factory` uninitialized typed property (fatal error at runtime)
+- Fixed `DefaultFactory::$factory` to be nullable for proper test isolation
 
 ### Added
 
@@ -43,6 +51,10 @@ this project.
 - Added `homepage` and `prefer-stable` to composer.json
 - Added `.prettierignore` (was missing)
 - Added proper PHP blocks to README code examples
+- Added `DefaultFactoryTest` — previously untested class
+- Added test for `DefaultHandler` fallback to `DefaultFactory`
+- Added test for `TransformableResponse::getStatusCode()` realized-response branch
+- Added int/float test cases for `SimpleResponseFactory`
 
 ## 1.0.2 [2025-11-13]
 
