@@ -6,7 +6,7 @@ namespace WickedByte\ApiHandler;
 
 abstract class DefaultHandler implements Handler
 {
-    private ResponseFactory $factory;
+    private ResponseFactory|null $factory = null;
 
     public function setResponseFactory(ResponseFactory $factory): void
     {

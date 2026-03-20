@@ -6,4 +6,4 @@ parameters:
         - tests
     ignoreErrors:
         - identifier: missingType.generics
-        - message: '/no value type specified in iterable/'
+        - identifier: missingType.iterableValue

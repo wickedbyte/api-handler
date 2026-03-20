@@ -9,7 +9,7 @@ use Psr\Http\Message\StreamFactoryInterface;
 
 class DefaultFactory
 {
-    private static ResponseFactory $factory;
+    private static ResponseFactory|null $factory = null;
 
     public static function getDefaultResponseFactory(): ResponseFactory
     {
