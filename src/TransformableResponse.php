@@ -42,7 +42,7 @@ class TransformableResponse implements ResponseInterface
 
     public function getStatusCode(): int
     {
-        if ($this->wrapped !== null) {
+        if ($this->isWrapped()) {
             return $this->getWrapped()->getStatusCode();
         }
 

@@ -28,7 +28,7 @@ class SimpleResponseFactory implements ResponseFactory
         return $content === null ? $response : $response->withBody(match (true) {
             \is_resource($content) => $this->stream_factory->createStreamFromResource($content),
             \is_string($content) => $this->stream_factory->createStream($content),
-            default => $this->stream_factory->createStream(\json_encode($content, \JSON_THROW_ON_ERROR) ?: '')
+            default => $this->stream_factory->createStream(\json_encode($content, \JSON_THROW_ON_ERROR))
         });
     }
 }

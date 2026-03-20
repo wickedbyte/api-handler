@@ -166,6 +166,38 @@ final class TransformableResponseTest extends TestCase
         self::assertSame(200, $sut->getStatusCode());
     }
 
+    #[Test]
+    public function withTransformableResourcePreservesStatusCode(): void
+    {
+        $resource = new \stdClass();
+        $request = $this->prophesize(ServerRequestInterface::class)->reveal();
+        $transformer = $this->prophesize(Transformer::class)->reveal();
+
+        $other = new TransformableResource(
+            $resource,
+            $request,
+            $transformer,
+        );
+
+        $factory = $this->prophesize(ResponseFactory::class);
+        $response201 = $this->prophesize(ResponseInterface::class);
+        $response201->getStatusCode()->willReturn(201);
+        $factory->make($this->transformable_resource, 201)
+            ->willReturn($response201->reveal());
+        $factory->make($other, 201)
+            ->willReturn($response201->reveal());
+
+        $sut = new TransformableResponse(
+            $this->transformable_resource,
+            $factory->reveal(),
+            201,
+        );
+
+        $mutated = $sut->withTransformableResource($other);
+
+        self::assertSame(201, $mutated->getStatusCode());
+    }
+
     public static function provideWithMethods(): \Generator
     {
         yield "withStatus(200)" => ['withStatus', [200, '']];

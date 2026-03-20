@@ -12,6 +12,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use stdClass;
 use WickedByte\ApiHandler\CreateHandler;
+use WickedByte\ApiHandler\DefaultFactory;
 use WickedByte\ApiHandler\Hydrator;
 use WickedByte\ApiHandler\ResponseFactory;
 use WickedByte\ApiHandler\TransformableResource;
@@ -51,6 +52,13 @@ final class CreateHandlerTest extends TestCase
         $this->factory = $this->prophesize(ResponseFactory::class);
     }
 
+    protected function tearDown(): void
+    {
+        $ref = new \ReflectionClass(DefaultFactory::class);
+        $prop = $ref->getProperty('factory');
+        $prop->setValue(null, null);
+    }
+
     #[Test]
     public function handleCreatesResourceAndReturns201Response(): void
     {
@@ -80,5 +88,28 @@ final class CreateHandlerTest extends TestCase
             ->willReturn($response);
 
         self::assertSame($response, $this->sut->handle($request));
+    }
+
+    #[Test]
+    public function handleUsesDefaultFactoryFallbackWhenNoFactorySet(): void
+    {
+        $request = $this->prophesize(ServerRequestInterface::class)->reveal();
+        $created = new stdClass();
+        $this->hydrator->create($request)->willReturn($created)->shouldBeCalledOnce();
+
+        $response = $this->prophesize(ResponseInterface::class)->reveal();
+        $transformable_resource = new TransformableResource($created, $request, $this->transformer->reveal());
+        $this->factory->make($transformable_resource, 201)
+            ->willReturn($response);
+
+        DefaultFactory::setDefaultResponseFactory($this->factory->reveal());
+
+        // Do NOT call setResponseFactory() -- rely on the DefaultFactory fallback
+        $handler = new CreateHandler(
+            $this->hydrator->reveal(),
+            $this->transformer->reveal(),
+        );
+
+        self::assertSame($response, $handler->handle($request));
     }
 }

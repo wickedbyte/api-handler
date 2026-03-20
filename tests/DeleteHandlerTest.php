@@ -11,6 +11,7 @@ use Prophecy\Prophecy\ObjectProphecy;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use stdClass;
+use WickedByte\ApiHandler\DefaultFactory;
 use WickedByte\ApiHandler\DeleteHandler;
 use WickedByte\ApiHandler\Hydrator;
 use WickedByte\ApiHandler\Resolver;
@@ -59,6 +60,13 @@ final class DeleteHandlerTest extends TestCase
         $this->factory = $this->prophesize(ResponseFactory::class);
     }
 
+    protected function tearDown(): void
+    {
+        $ref = new \ReflectionClass(DefaultFactory::class);
+        $prop = $ref->getProperty('factory');
+        $prop->setValue(null, null);
+    }
+
     #[Test]
     public function handleResolvesResourceAndReturnsDeletedResource(): void
     {
@@ -94,5 +102,31 @@ final class DeleteHandlerTest extends TestCase
         $this->sut->setResponseFactory($this->factory->reveal());
 
         self::assertSame($response, $this->sut->handle($request));
+    }
+
+    #[Test]
+    public function handleUsesDefaultFactoryFallbackWhenNoFactorySet(): void
+    {
+        $request = $this->prophesize(ServerRequestInterface::class)->reveal();
+        $resource = new stdClass();
+        $this->resolver->resolve($request)->willReturn($resource);
+
+        $deleted = new stdClass();
+        $this->hydrator->delete($request, $resource)->willReturn($deleted)->shouldBeCalledOnce();
+
+        $response = $this->prophesize(ResponseInterface::class)->reveal();
+        $this->factory->make(new TransformableResource($deleted, $request, $this->transformer->reveal()), 200)
+            ->willReturn($response);
+
+        DefaultFactory::setDefaultResponseFactory($this->factory->reveal());
+
+        // Do NOT call setResponseFactory() -- rely on the DefaultFactory fallback
+        $handler = new DeleteHandler(
+            $this->resolver->reveal(),
+            $this->hydrator->reveal(),
+            $this->transformer->reveal(),
+        );
+
+        self::assertSame($response, $handler->handle($request));
     }
 }

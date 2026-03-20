@@ -11,6 +11,7 @@ use Prophecy\Prophecy\ObjectProphecy;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use stdClass;
+use WickedByte\ApiHandler\DefaultFactory;
 use WickedByte\ApiHandler\Hydrator;
 use WickedByte\ApiHandler\Resolver;
 use WickedByte\ApiHandler\ResponseFactory;
@@ -59,6 +60,13 @@ final class UpdateHandlerTest extends TestCase
         $this->factory = $this->prophesize(ResponseFactory::class);
     }
 
+    protected function tearDown(): void
+    {
+        $ref = new \ReflectionClass(DefaultFactory::class);
+        $prop = $ref->getProperty('factory');
+        $prop->setValue(null, null);
+    }
+
     #[Test]
     public function handleUpdatesResourceAndReturns200Response(): void
     {
@@ -94,5 +102,31 @@ final class UpdateHandlerTest extends TestCase
         $this->sut->setResponseFactory($this->factory->reveal());
 
         self::assertSame($response, $this->sut->handle($request));
+    }
+
+    #[Test]
+    public function handleUsesDefaultFactoryFallbackWhenNoFactorySet(): void
+    {
+        $request = $this->prophesize(ServerRequestInterface::class)->reveal();
+        $resource = new stdClass();
+        $this->resolver->resolve($request)->willReturn($resource);
+
+        $updated = new stdClass();
+        $this->hydrator->update($request, $resource)->willReturn($updated)->shouldBeCalledOnce();
+
+        $response = $this->prophesize(ResponseInterface::class)->reveal();
+        $this->factory->make(new TransformableResource($updated, $request, $this->transformer->reveal()), 200)
+            ->willReturn($response);
+
+        DefaultFactory::setDefaultResponseFactory($this->factory->reveal());
+
+        // Do NOT call setResponseFactory() -- rely on the DefaultFactory fallback
+        $handler = new UpdateHandler(
+            $this->resolver->reveal(),
+            $this->hydrator->reveal(),
+            $this->transformer->reveal(),
+        );
+
+        self::assertSame($response, $handler->handle($request));
     }
 }
