@@ -20,42 +20,28 @@ as updates to the project's dependencies and configuration. The most significant
 the organization namespace from `PhoneBurner` to `WickedByte`, which will need to be updated in any code that depends on
 this project.
 
-### Changed
-
-- Renamed organization namespace from `PhoneBurner` to `WickedByte`
-- Updated composer package name from `phoneburner/api-handler` to `wickedbyte/api-handler`
-- Updated dependency from `phoneburner/http-tortilla` to `wickedbyte/http-tortilla`
-- Updated default PHP version in Docker configuration to 8.5
-- Renamed `docker-compose.yml` to `compose.yml`
-- Replaced `phoneburner/coding-standard` with `wickedbyte/coding-standard`
-- Updated development dependencies to latest versions
-- Updated GitHub Actions to run on PHP version matrix (8.2, 8.3, 8.4, 8.5)
-- Updated CONTRIBUTING.md and SECURITY.md files
-- Replaced `salt-lite` Docker image naming with project-specific names
-- Fixed Dockerfile nested heredoc to use distinct delimiters
-- Added `sharing=locked` to Dockerfile apt-get cache mount
-- Installed PHP `zip` extension in Dockerfile
-- Changed `XDEBUG_MODE` default from `debug` to `off` in `.env.dist`
-- Improved CI workflow security (use env vars in sed, add Docker Buildx)
-- Removed redundant PHPStan ignore rule (message regex overlapping with identifier)
-
 ### Fixed
 
-- Fixed `DefaultHandler::$factory` uninitialized typed property (fatal error at runtime)
-- Fixed `DefaultFactory::$factory` to be nullable for proper test isolation
+- Fixed `DefaultHandler::$factory` uninitialized typed property that caused a fatal error at runtime when no response
+  factory was explicitly set
+
+### Changed
+
+- **Breaking:** Renamed organization namespace from `PhoneBurner\ApiHandler` to `WickedByte\ApiHandler`
+- **Breaking:** Updated composer package name from `phoneburner/api-handler` to `wickedbyte/api-handler`
+- Updated dependency from `phoneburner/http-tortilla` to `wickedbyte/http-tortilla`
+- **Dev:** Replaced `phoneburner/coding-standard` with `wickedbyte/coding-standard`
+- **Dev:** Updated all development dependencies to latest versions
+- **Dev:** Updated GitHub Actions to run on PHP version matrix (8.2, 8.3, 8.4, 8.5)
+- **Dev:** Updated default Docker PHP version to 8.5, renamed `docker-compose.yml` to `compose.yml`
+- **Dev:** Various Dockerfile improvements (heredoc delimiters, apt cache locking, zip extension)
+- **Dev:** Made `GITHUB_TOKEN` optional (only needed for API rate-limit relief)
 
 ### Added
 
 - Added WickedByte copyright to LICENSE file
-- Added fork notice to README.md
-- Added `homepage` and `prefer-stable` to composer.json
-- Added CODE_OF_CONDUCT.md (Contributor Covenant 3.0)
-- Added `.prettierignore` (was missing)
-- Added proper PHP blocks to README code examples
-- Added `DefaultFactoryTest` — previously untested class
-- Added test for `DefaultHandler` fallback to `DefaultFactory`
-- Added test for `TransformableResponse::getStatusCode()` realized-response branch
-- Added int/float test cases for `SimpleResponseFactory`
+- **Dev:** Added `homepage` and `prefer-stable` to composer.json
+- **Dev:** Added CODE_OF_CONDUCT.md, updated CONTRIBUTING.md and SECURITY.md
 
 ## [1.0.2] - 2025-11-13
 
