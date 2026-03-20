@@ -60,7 +60,7 @@ final class UpdateHandlerTest extends TestCase
     }
 
     #[Test]
-    public function handleResolvesResourceAndReturnsUpdatedResource(): void
+    public function handleUpdatesResourceAndReturns200Response(): void
     {
         $request = $this->prophesize(ServerRequestInterface::class)->reveal();
         $resource = new stdClass();

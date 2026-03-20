@@ -173,6 +173,9 @@ final class SimpleResponseFactoryTest extends TestCase
             yield 'bool: ' . ($value ? 'true' : 'false') => [$value, \json_encode($value, \JSON_THROW_ON_ERROR)];
         }
 
+        yield 'int' => [42, \json_encode(42, \JSON_THROW_ON_ERROR)];
+        yield 'float' => [3.14, \json_encode(3.14, \JSON_THROW_ON_ERROR)];
+
         $array = ['an' => 'api', 'response' => 'array'];
         yield 'array' => [$array, \json_encode($array, \JSON_THROW_ON_ERROR)];
 

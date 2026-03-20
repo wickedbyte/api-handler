@@ -52,7 +52,7 @@ final class CreateHandlerTest extends TestCase
     }
 
     #[Test]
-    public function handleResolvesResourceAndReturnsUpdatedResource(): void
+    public function handleCreatesResourceAndReturns201Response(): void
     {
         $request = $this->prophesize(ServerRequestInterface::class)->reveal();
         $created = new stdClass();

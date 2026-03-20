@@ -138,6 +138,25 @@ final class TransformableResponseTest extends TestCase
     }
 
     #[Test]
+    public function getStatusCodeDelegatesToWrappedResponseWhenRealized(): void
+    {
+        $this->realized_response->getStatusCode()->willReturn(200);
+        $this->realized_response->withProtocolVersion('2.0')
+            ->willReturn($this->realized_response->reveal());
+
+        $sut = new TransformableResponse(
+            $this->transformable_resource,
+            $this->factory->reveal(),
+        );
+
+        // Trigger realization via a with*() method
+        $sut->withProtocolVersion('2.0');
+
+        // Now getStatusCode() should delegate to the wrapped response
+        self::assertSame(200, $sut->getStatusCode());
+    }
+
+    #[Test]
     public function getStatusCodeDoesNotRealizeResponse(): void
     {
         $this->factory->make(Argument::cetera(), 200)
