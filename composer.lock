@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "920f358c8ef45855d9ddd75ca84d15cd",
+    "content-hash": "22b97920748a71421a61d0d8150d58d1",
     "packages": [
         {
             "name": "psr/http-factory",
@@ -229,11 +229,17 @@
         },
         {
             "name": "wickedbyte/http-tortilla",
-            "version": "dev-main",
+            "version": "v3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/wickedbyte/http-tortilla.git",
+                "reference": "4aadffb664056989c4550731efe23f1b2be2fcfb"
+            },
             "dist": {
-                "type": "path",
-                "url": "/http-tortilla",
-                "reference": "5d7ae69ffaccbd44b1075ccb9bbb787af5810010"
+                "type": "zip",
+                "url": "https://api.github.com/repos/wickedbyte/http-tortilla/zipball/4aadffb664056989c4550731efe23f1b2be2fcfb",
+                "reference": "4aadffb664056989c4550731efe23f1b2be2fcfb",
+                "shasum": ""
             },
             "require": {
                 "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
@@ -256,45 +262,7 @@
                     "WickedByte\\Http\\Message\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "WickedByte\\Tests\\Http\\Message\\": "tests/"
-                }
-            },
-            "scripts": {
-                "lint": [
-                    "@putenv XDEBUG_MODE=off",
-                    "@php vendor/bin/parallel-lint -j $(nproc) --show-deprecated --exclude vendor --exclude build ."
-                ],
-                "phpcbf": [
-                    "@putenv XDEBUG_MODE=off",
-                    "@php vendor/bin/phpcbf --parallel=$(nproc) --report=full"
-                ],
-                "phpcs": [
-                    "@putenv XDEBUG_MODE=off",
-                    "@php vendor/bin/phpcs --parallel=$(nproc) --report=full"
-                ],
-                "phpstan": [
-                    "@putenv XDEBUG_MODE=off",
-                    "@php vendor/bin/phpstan analyze --memory-limit=-1 --verbose"
-                ],
-                "phpunit": [
-                    "@putenv XDEBUG_MODE=off",
-                    "@php vendor/bin/phpunit"
-                ],
-                "phpunit-coverage": [
-                    "@putenv XDEBUG_MODE=coverage",
-                    "@php vendor/bin/phpunit --coverage-html=build/phpunit"
-                ],
-                "rector": [
-                    "@putenv XDEBUG_MODE=off",
-                    "@php vendor/bin/rector process"
-                ],
-                "rector-dry-run": [
-                    "@putenv XDEBUG_MODE=off",
-                    "@php vendor/bin/rector process --dry-run"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -318,9 +286,10 @@
                 "request",
                 "response"
             ],
-            "transport-options": {
-                "relative": false
-            }
+            "support": {
+                "source": "https://github.com/wickedbyte/http-tortilla/tree/v3.0.0"
+            },
+            "time": "2026-03-20T01:45:27+00:00"
         }
     ],
     "packages-dev": [
@@ -3230,18 +3199,9 @@
             "time": "2026-02-07T20:07:10+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "wickedbyte/http-tortilla",
-            "version": "dev-main",
-            "alias": "3.0.0",
-            "alias_normalized": "3.0.0.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "wickedbyte/http-tortilla": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
