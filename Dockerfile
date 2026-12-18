@@ -30,6 +30,12 @@ RUN --mount=type=cache,target=/var/lib/apt,sharing=locked apt-get install --yes 
   && docker-php-ext-install zip \
   && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
+# The php:8.6 images don't include mbstring, which PHPUnit requires
+RUN --mount=type=cache,target=/var/lib/apt,sharing=locked if ! php -m | grep -qix mbstring; then \
+    apt-get install --yes --quiet --no-install-recommends libonig-dev \
+    && docker-php-ext-install mbstring; \
+  fi
+
 COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
 
 RUN if [ "${WITH_XDEBUG}" != "false" ]; then \
