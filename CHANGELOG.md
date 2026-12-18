@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-18
+
 ### Added
 
 - Support for PHP 8.6
@@ -104,7 +106,8 @@ this project.
 
 - Initial security review completed for v1.0.0 release
 
-[Unreleased]: https://github.com/wickedbyte/api-handler/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/wickedbyte/api-handler/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/wickedbyte/api-handler/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/wickedbyte/api-handler/compare/v1.0.2...v3.0.0
 [1.0.2]: https://github.com/wickedbyte/api-handler/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/phoneburner/api-handler/releases/tag/v1.0.1
