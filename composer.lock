@@ -229,20 +229,20 @@
         },
         {
             "name": "wickedbyte/http-tortilla",
-            "version": "v3.0.0",
+            "version": "v3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wickedbyte/http-tortilla.git",
-                "reference": "4aadffb664056989c4550731efe23f1b2be2fcfb"
+                "reference": "31c8d3d5ae793b2a86bc772d0f47507d612c1a58"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wickedbyte/http-tortilla/zipball/4aadffb664056989c4550731efe23f1b2be2fcfb",
-                "reference": "4aadffb664056989c4550731efe23f1b2be2fcfb",
+                "url": "https://api.github.com/repos/wickedbyte/http-tortilla/zipball/31c8d3d5ae793b2a86bc772d0f47507d612c1a58",
+                "reference": "31c8d3d5ae793b2a86bc772d0f47507d612c1a58",
                 "shasum": ""
             },
             "require": {
-                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
                 "psr/http-message": "^1.1 || ^2.0"
             },
             "require-dev": {
@@ -287,9 +287,10 @@
                 "response"
             ],
             "support": {
-                "source": "https://github.com/wickedbyte/http-tortilla/tree/v3.0.0"
+                "source": "https://github.com/wickedbyte/http-tortilla/tree/v3.0.1"
             },
-            "time": "2026-03-20T01:45:27+00:00"
+            "time": "2026-12-18T07:30:55+00:00",
+            "published-time": "2026-12-18T07:54:40+00:00"
         }
     ],
     "packages-dev": [
