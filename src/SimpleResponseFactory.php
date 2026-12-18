@@ -8,6 +8,9 @@ use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 
+/**
+ * @see \WickedByte\Tests\ApiHandler\SimpleResponseFactoryTest
+ */
 class SimpleResponseFactory implements ResponseFactory
 {
     public function __construct(
@@ -18,7 +21,7 @@ class SimpleResponseFactory implements ResponseFactory
 
     public function make(TransformableResource|null $resource = null, int $code = 200): ResponseInterface
     {
-        if ($resource === null) {
+        if (!$resource instanceof TransformableResource) {
             return $this->response_factory->createResponse($code);
         }
 

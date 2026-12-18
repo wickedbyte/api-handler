@@ -7,6 +7,9 @@ namespace WickedByte\ApiHandler;
 use Psr\Http\Message\ResponseInterface;
 use WickedByte\Http\Message\ResponseWrapper;
 
+/**
+ * @see \WickedByte\Tests\ApiHandler\TransformableResponseTest
+ */
 class TransformableResponse implements ResponseInterface
 {
     use ResponseWrapper;

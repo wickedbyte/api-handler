@@ -6,6 +6,9 @@ namespace WickedByte\ApiHandler;
 
 use Psr\Http\Message\ServerRequestInterface;
 
+/**
+ * @see \WickedByte\Tests\ApiHandler\TransformableResourceTest
+ */
 readonly class TransformableResource
 {
     public function __construct(
