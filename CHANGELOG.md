@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support for PHP 8.6
+
 ## [3.0.0] - 2026-03-19 (Project Forked)
 
 Forked from [phoneburner/api-handler](https://github.com/phoneburner/api-handler).

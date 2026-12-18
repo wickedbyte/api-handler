@@ -7,6 +7,9 @@ namespace WickedByte\ApiHandler;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
+/**
+ * @see \WickedByte\Tests\ApiHandler\UpdateHandlerTest
+ */
 class UpdateHandler extends DefaultHandler
 {
     /**

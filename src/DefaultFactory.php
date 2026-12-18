@@ -7,6 +7,9 @@ namespace WickedByte\ApiHandler;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 
+/**
+ * @see \WickedByte\Tests\ApiHandler\DefaultFactoryTest
+ */
 class DefaultFactory
 {
     private static ResponseFactory|null $factory = null;

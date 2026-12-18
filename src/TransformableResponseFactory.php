@@ -6,6 +6,9 @@ namespace WickedByte\ApiHandler;
 
 use Psr\Http\Message\ResponseInterface;
 
+/**
+ * @see \WickedByte\Tests\ApiHandler\TransformableResponseFactoryTest
+ */
 class TransformableResponseFactory implements ResponseFactory
 {
     public function __construct(
@@ -15,7 +18,7 @@ class TransformableResponseFactory implements ResponseFactory
 
     public function make(TransformableResource|null $resource = null, int $code = 200): ResponseInterface
     {
-        if ($resource === null) {
+        if (!$resource instanceof TransformableResource) {
             return $this->realizing_factory->make(null, $code);
         }
 
